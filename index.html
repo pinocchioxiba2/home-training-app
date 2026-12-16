@@ -7,31 +7,74 @@
 <div class="stage"><div class="muted" style="text-align:center">トレーナー・フォーム見本</div><svg viewBox="0 0 320 270" role="img" aria-label="運動フォームの人体見本"><ellipse cx="160" cy="249" rx="66" ry="8" fill="#555" opacity=".5"/><defs><linearGradient id="skin3d" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffe0c2"/><stop offset=".55" stop-color="#d9a783"/><stop offset="1" stop-color="#986b54"/></linearGradient><linearGradient id="shirt3d" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#c8a9ef"/><stop offset=".5" stop-color="#795d91"/><stop offset="1" stop-color="#49365f"/></linearGradient><linearGradient id="pants3d" x1="0" x2="1"><stop stop-color="#9caec7"/><stop offset=".55" stop-color="#59677e"/><stop offset="1" stop-color="#344155"/></linearGradient></defs><g id="person"><circle cx="160" cy="40" r="20" fill="url(#skin3d)" stroke="#f7d2b5" stroke-width="1.5"/><path d="M140 39Q141 13 163 18Q180 22 180 40Q163 29 140 39" fill="#49382f"/><path d="M145 63Q160 55 175 63L187 142L133 142Z" fill="url(#shirt3d)" stroke="#d5c2ed" stroke-width="2"/><path d="M145 72L120 119L111 155M175 72L200 119L209 155" stroke="url(#skin3d)" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M140 140L180 140L188 159L132 159Z" fill="url(#pants3d)"/><path id="leg1" d="M143 157L132 199L122 239" stroke="url(#pants3d)" stroke-width="18" fill="none" stroke-linecap="round"/><path id="leg2" d="M177 157L188 199L198 239" stroke="#59677e" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M122 239L106 244L137 246M198 239L214 244L183 246" stroke="#e9e9e9" stroke-width="7" fill="none" stroke-linecap="round"/></g></svg></div><div id="caption" class="caption">左右交互に膝を軽く上げる</div><div class="steps"><div class="step" id="s1">① まっすぐ立つ</div><div class="step" id="s2">② 膝を上げる</div><div class="step" id="s3">③ 元に戻す</div></div><div class="bar"><div class="fill" id="progress"></div></div><div class="top small" style="margin-top:7px"><span id="elapsed">0:00 経過</span><span>20:00</span></div></div>
 <div class="panel"><b>フォームのポイント</b><p id="tip" style="line-height:1.65">背筋を伸ばして膝を軽く上げます。</p><div class="muscle" id="muscle">主に使う筋肉：太もも・股関節まわり</div><div class="small" id="count">1 / 34</div></div>
 <div class="row"><button id="sound">♪ 音をテスト</button><button class="primary" id="start">▶ スタート</button></div><div class="row"><button id="prev">〈 前の種目</button><button id="next">次の種目 〉</button></div><div class="row"><button id="pause">Ⅱ 一時停止</button><button id="reset">↺ 最初に戻す</button></div>
-<div class="panel"><b>本日のメニュー</b><div class="menu" id="menu" style="margin-top:10px"></div></div><button id="toggle" class="primary" style="width:100%">通知音 ON ♪</button><p class="small">画面を開いたまま使用してください。iPhoneの画面ロック中はタイマーや音が止まる場合があります。痛み・めまいがあれば中止してください。</p>
+<div class="panel"><div class="top"><b>運動カレンダー</b><span class="small" id="month-label"></span></div><div class="row"><button id="month-prev">前月</button><button id="month-next">翌月</button></div><div id="calendar" style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;font-size:12px"></div><p class="small" id="calendar-summary">達成した日は✓で記録されます。</p></div>\n<div class="panel"><b>本日のメニュー</b><div class="menu" id="menu" style="margin-top:10px"></div></div><button id="toggle" class="primary" style="width:100%">通知音 ON ♪</button><p class="small">画面を開いたまま使用してください。iPhoneの画面ロック中はタイマーや音が止まる場合があります。痛み・めまいがあれば中止してください。</p>
 <script>
 const moves=[
-["スクワット","スクワット",1,"立つ → お尻を後ろへ引いてしゃがむ → 立つ",["足を肩幅に","お尻を後ろへ","ゆっくり立つ"],"膝はつま先と同じ向き。背中を丸めず、痛みのない浅い深さで。","大腿四頭筋・ハムストリングス・大臀筋"],
-["サイドステップ","横ステップ",2,"右へ一歩 → 左足を寄せる → 左右交互",["正面を向く","右へ一歩","左へ一歩"],"小さな歩幅で左右に動き、膝を軽くゆるめます。","お尻・太もも外側"],
-["壁腕立て","壁腕立て",3,"壁に手をつく → 肘を曲げる → 押し戻す",["壁に手をつく","胸を壁へ近づける","壁を押して戻る"],"頭から足までをまっすぐに保ち、肘をゆっくり曲げ伸ばし。","胸・肩・上腕三頭筋"],
-["右脚横上げ","右脚",4,"椅子につかまる → 右脚を横へ → 戻す",["椅子につかまる","右脚を横へ","ゆっくり戻す"],"つま先は正面、上半身は傾けないように。","中臀筋・お尻の外側"],
-["左脚横上げ","左脚",5,"椅子につかまる → 左脚を横へ → 戻す",["椅子につかまる","左脚を横へ","ゆっくり戻す"],"つま先は正面、上半身は傾けないように。","中臀筋・お尻の外側"],
-["かかと上げ","かかと",6,"まっすぐ立つ → かかとを上げる → 下ろす",["足を腰幅に","かかとを上げる","ゆっくり下ろす"],"壁や椅子につかまり、ふらつかない範囲で行います。","ふくらはぎ"],
-["膝上げ","膝上げ",0,"まっすぐ立つ → 片膝を上げる → 反対側も",["まっすぐ立つ","片膝を軽く上げる","反対側も上げる"],"左右の膝を交互に軽く上げます。高く上げなくて大丈夫。","大腿四頭筋・腸腰筋"]
+["スクワット","スクワット",1,"立つ → お尻を後ろへ引いてしゃがむ → 立つ",["足を肩幅に","お尻を後ろへ","ゆっくり立つ"],"膝はつま先と同じ向き。痛みのない浅い深さで。","太もも・お尻"],
+["サイドステップ","横ステップ",2,"右へ一歩 → 左足を寄せる → 左右交互",["正面を向く","右へ一歩","左へ一歩"],"小さな歩幅で左右に動きます。","お尻・太もも外側"],
+["壁腕立て","壁腕立て",3,"壁に手をつく → 肘を曲げる → 押し戻す",["壁に手をつく","胸を壁へ近づける","壁を押して戻る"],"頭から足までまっすぐに保ちます。","胸・肩・腕"],
+["右脚横上げ","右脚",4,"椅子につかまる → 右脚を横へ → 戻す",["椅子につかまる","右脚を横へ","ゆっくり戻す"],"つま先は正面、上半身は傾けません。","お尻の外側"],
+["左脚横上げ","左脚",5,"椅子につかまる → 左脚を横へ → 戻す",["椅子につかまる","左脚を横へ","ゆっくり戻す"],"つま先は正面、上半身は傾けません。","お尻の外側"],
+["かかと上げ","かかと",6,"まっすぐ立つ → かかとを上げる → 下ろす",["足を腰幅に","かかとを上げる","ゆっくり下ろす"],"椅子につかまり、ふらつかない範囲で。","ふくらはぎ"],
+["膝上げ","膝上げ",0,"まっすぐ立つ → 片膝を上げる → 反対側も",["まっすぐ立つ","片膝を軽く上げる","反対側も上げる"],"左右の膝を交互に軽く上げます。","太もも・股関節"]
 ];
-const list=[{name:"その場足踏み",short:"足踏み",time:120,cell:0,type:"warm",cap:"左右交互に膝を軽く上げる",steps:["まっすぐ立つ","膝を軽く上げる","反対側も上げる"],tip:"背筋を伸ばし、膝を軽く上げます。腕も自然に振りましょう。",muscle:"太もも・股関節まわり"}];
-for(let round=1;round<=2;round++)moves.forEach(m=>{list.push({name:m[0],short:m[1],cell:m[2],time:45,type:"work",round,cap:m[3],steps:m[4],tip:m[5],muscle:m[6]});list.push({name:"休憩",short:"休憩",cell:6,time:15,type:"rest",round,cap:"呼吸を整えて次の種目へ",steps:["肩の力を抜く","ゆっくり呼吸","次の準備"],tip:"無理せず呼吸を整えましょう。",muscle:"休憩中"});});
-list.push({name:"クールダウン",short:"ストレッチ",cell:0,time:120,type:"cool",cap:"ゆっくり歩いて深呼吸",steps:["ゆっくり歩く","肩の力を抜く","深呼吸する"],tip:"ゆっくり歩きながら呼吸を整えます。",muscle:"呼吸を整えて終了"});
-let i=0,left=list[0].time,elapsed=0,run=false,timer=null,enabled=true,audio=null;const $=x=>document.getElementById(x),fmt=n=>Math.floor(n/60)+":"+String(n%60).padStart(2,"0");
-function beep(f=900){if(!enabled)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;audio=audio||new C();if(audio.state==="suspended")audio.resume();const t=audio.currentTime;[0,.22,.44].forEach((d,k)=>{let o=audio.createOscillator(),g=audio.createGain();o.type="sine";o.frequency.setValueAtTime(f+(k===2?180:0),t+d);o.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.0001,t+d);g.gain.linearRampToValueAtTime(.75,t+d+.025);g.gain.setValueAtTime(.75,t+d+.11);g.gain.exponentialRampToValueAtTime(.0001,t+d+.18);o.start(t+d);o.stop(t+d+.19)});}catch(e){console.warn("audio",e)}}
-function draw(){let e=list[i];$("name").textContent=e.name;$("clock").textContent=fmt(left);$("duration").textContent=e.type==="warm"?"ウォームアップ・2分":e.type==="cool"?"クールダウン・2分":e.type==="rest"?"休憩・15秒":"メイン運動・45秒";$("caption").textContent=e.cap;$("s1").textContent="① "+e.steps[0];$("s2").textContent="② "+e.steps[1];$("s3").textContent="③ "+e.steps[2];$("tip").textContent=e.tip;$("muscle").textContent="主に使う筋肉："+e.muscle;$("count").textContent=(i+1)+" / "+list.length;$("elapsed").textContent=fmt(elapsed)+" 経過";$("progress").style.width=elapsed/1200*100+"%";$("prev").disabled=i===0;$("next").disabled=i===list.length-1;document.querySelectorAll(".tile").forEach((b,n)=>b.classList.toggle("active",n===i));}
-function finish(){clearInterval(timer);run=false;left=0;elapsed=1200;$("name").textContent="20分達成！";$("clock").textContent="終了";$("caption").textContent="おつかれさまでした！";$("tip").textContent="水分を取ってゆっくり休みましょう。";$("progress").style.width="100%";$("start").disabled=true;beep(1100)}
-function advance(){if(i===list.length-1){finish();return}i++;left=list[i].time;beep(list[i].type==="rest"?600:1000);setTimeout(()=>beep(list[i].type==="rest"?600:1000),260);draw()}
-function tick(){left--;elapsed++;if(left<=0)advance();else draw()}
-function jump(n){if(n<0||n>=list.length)return;i=n;left=list[i].time;beep();draw()}
-list.forEach((e,n)=>{let b=document.createElement("button");b.className="tile";b.innerHTML=(n+1)+". "+e.short+"<br>"+(e.time===120?"2分":e.time+"秒");b.onclick=()=>jump(n);$("menu").appendChild(b)});
-$("start").onclick=async()=>{if(run||elapsed>=1200)return;run=true;try{const C=window.AudioContext||window.webkitAudioContext;audio=audio||new C();if(audio.state==="suspended")await audio.resume();}catch(e){}timer=setInterval(tick,1000);$("start").textContent="運動中";draw()};
-$("pause").onclick=()=>{if(run){clearInterval(timer);run=false;$("start").textContent="▶ 再開"}else if(elapsed<1200)$("start").click()};
-$("next").onclick=()=>jump(i+1);$("prev").onclick=()=>jump(i-1);$("reset").onclick=()=>{clearInterval(timer);run=false;i=0;left=list[0].time;elapsed=0;$("start").disabled=false;$("start").textContent="▶ スタート";draw()};
-$("sound").onclick=async()=>{enabled=true;try{const C=window.AudioContext||window.webkitAudioContext;audio=audio||new C();if(audio.state==="suspended")await audio.resume();beep(850);setTimeout(()=>beep(1100),800);if("speechSynthesis" in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance("音が鳴っています。聞こえますか？");u.lang="ja-JP";u.volume=1;u.rate=1;speechSynthesis.speak(u);}$("sound").textContent="♪ 音声テストを再生しました";}catch(e){$("sound").textContent="音声を開始できません";}};$("toggle").onclick=()=>{enabled=!enabled;$("toggle").textContent=enabled?"通知音 ON ♪":"通知音 OFF";if(enabled)beep()};draw();
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-</script></body></html>
+const list=[{name:"その場足踏み",short:"足踏み",time:120,type:"warm",cap:"左右交互に膝を軽く上げる",steps:["まっすぐ立つ","膝を軽く上げる","反対側も上げる"],tip:"背筋を伸ばし、腕も自然に振ります。",muscle:"太もも・股関節"}];
+for(let round=1;round<=2;round++)moves.forEach(m=>{list.push({name:m[0],short:m[1],cell:m[2],time:40,type:"work",round,cap:m[3],steps:m[4],tip:m[5],muscle:m[6]});list.push({name:"休憩",short:"休憩",cell:6,time:20,type:"rest",round,cap:"呼吸を整えて次の種目へ",steps:["肩の力を抜く","ゆっくり呼吸","次の準備"],tip:"無理せず呼吸を整えましょう。",muscle:"休憩中"});});
+list.push({name:"クールダウン",short:"ストレッチ",time:240,type:"cool",cap:"ゆっくり歩いて深呼吸",steps:["ゆっくり歩く","肩の力を抜く","深呼吸する"],tip:"ゆっくり歩きながら呼吸を整えます。",muscle:"呼吸を整える"});
+const totalSeconds=list.reduce((s,x)=>s+x.time,0); // exactly 20 minutes
+let offsets=[],sum=0;list.forEach(x=>{offsets.push(sum);sum+=x.time});
+let i=0,elapsed=0,running=false,startedAt=0,baseElapsed=0,raf=0,lastPhase=-1,enabled=true,audio=null,viewMonth=new Date();
+const $=x=>document.getElementById(x),fmt=n=>{n=Math.max(0,Math.ceil(n));return Math.floor(n/60)+":"+String(n%60).padStart(2,"0")};
+function beep(freq=900){if(!enabled)return;try{const C=window.AudioContext||window.webkitAudioContext;audio=audio||new C();if(audio.state==="suspended")audio.resume();const t=audio.currentTime;[0,.24].forEach((d,k)=>{const o=audio.createOscillator(),g=audio.createGain();o.type="sine";o.frequency.value=freq+(k?220:0);g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.55,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.19);o.connect(g);g.connect(audio.destination);o.start(t+d);o.stop(t+d+.2)})}catch(e){}}
+function render(){
+ let n=list.length-1;for(let j=0;j<list.length;j++)if(elapsed<offsets[j]+list[j].time){n=j;break}
+ if(n!==lastPhase){if(lastPhase!==-1)beep(list[n].type==="rest"?650:1000);lastPhase=n}
+ i=n;const e=list[i],remain=Math.max(0,offsets[i]+e.time-elapsed);
+ $("name").textContent=e.name;$("clock").textContent=fmt(remain);
+ $("duration").textContent=e.type==="warm"?"ウォームアップ・2分":e.type==="cool"?"クールダウン・4分":e.type==="rest"?"休憩・20秒":"運動・40秒";
+ $("caption").textContent=e.cap;$("s1").textContent="① "+e.steps[0];$("s2").textContent="② "+e.steps[1];$("s3").textContent="③ "+e.steps[2];
+ $("tip").textContent=e.tip;$("muscle").textContent="主に使う筋肉："+e.muscle;$("count").textContent=(i+1)+" / "+list.length;
+ $("elapsed").textContent=fmt(elapsed)+" 経過";$("progress").style.width=(elapsed/totalSeconds*100)+"%";
+ $("prev").disabled=i===0;$("next").disabled=i===list.length-1;
+ document.querySelectorAll(".tile").forEach((b,n)=>b.classList.toggle("active",n===i));
+}
+function saveCompletion(){
+ const key="homefit-completed-v1",today=new Date().toLocaleDateString("sv-SE");
+ let records=[];try{records=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}
+ if(!records.includes(today)){records.push(today);localStorage.setItem(key,JSON.stringify(records))}
+ drawCalendar();
+}
+function finish(){
+ cancelAnimationFrame(raf);running=false;elapsed=totalSeconds;saveCompletion();
+ $("name").textContent="20分達成！";$("clock").textContent="終了";$("caption").textContent="おつかれさまでした！";
+ $("tip").textContent="今日の運動をカレンダーに記録しました。水分を取って休みましょう。";
+ $("progress").style.width="100%";$("start").disabled=true;$("start").textContent="達成！";beep(1100);
+}
+function frame(){
+ if(!running)return;
+ elapsed=Math.min(totalSeconds,baseElapsed+(performance.now()-startedAt)/1000);
+ if(elapsed>=totalSeconds){finish();return}
+ render();raf=requestAnimationFrame(frame);
+}
+function jump(n){if(n<0||n>=list.length)return;i=n;elapsed=offsets[n];if(running){baseElapsed=elapsed;startedAt=performance.now()}lastPhase=-1;beep();render()}
+function drawCalendar(){
+ const y=viewMonth.getFullYear(),m=viewMonth.getMonth(),first=new Date(y,m,1),days=new Date(y,m+1,0).getDate();
+ $("month-label").textContent=y+"年"+(m+1)+"月";
+ let records=[];try{records=JSON.parse(localStorage.getItem("homefit-completed-v1")||"[]")}catch(e){}
+ const cal=$("calendar");cal.innerHTML="";
+ ["日","月","火","水","木","金","土"].forEach(d=>{const x=document.createElement("div");x.textContent=d;x.style.color="#b5b8c4";cal.appendChild(x)});
+ for(let n=0;n<first.getDay();n++)cal.appendChild(document.createElement("div"));
+ for(let d=1;d<=days;d++){const date=new Date(y,m,d).toLocaleDateString("sv-SE"),x=document.createElement("div");x.textContent=d+(records.includes(date)?" ✓":"");x.style.padding="8px 0";x.style.borderRadius="9px";x.style.background=records.includes(date)?"#285b4c":"#303442";x.style.color=records.includes(date)?"#a7f3d0":"white";cal.appendChild(x)}
+ $("calendar-summary").textContent="達成日："+records.length+"日（この端末に保存）";
+}
+$("month-prev").onclick=()=>{viewMonth=new Date(viewMonth.getFullYear(),viewMonth.getMonth()-1,1);drawCalendar()};
+$("month-next").onclick=()=>{viewMonth=new Date(viewMonth.getFullYear(),viewMonth.getMonth()+1,1);drawCalendar()};
+list.forEach((e,n)=>{const b=document.createElement("button");b.className="tile";b.innerHTML=(n+1)+". "+e.short+"<br>"+(e.time>=60?e.time/60+"分":e.time+"秒");b.onclick=()=>jump(n);$("menu").appendChild(b)});
+$("start").onclick=async()=>{if(running||elapsed>=totalSeconds)return;try{const C=window.AudioContext||window.webkitAudioContext;audio=audio||new C();if(audio.state==="suspended")await audio.resume()}catch(e){};baseElapsed=elapsed;startedAt=performance.now();running=true;$("start").textContent="Ⅱ 一時停止";frame()};
+$("pause").onclick=()=>{if(running){elapsed=Math.min(totalSeconds,baseElapsed+(performance.now()-startedAt)/1000);running=false;cancelAnimationFrame(raf);$("start").textContent="▶ 再開";render()}else if(elapsed<totalSeconds)$("start").click()};
+$("next").onclick=()=>jump(i+1);$("prev").onclick=()=>jump(i-1);
+$("reset").onclick=()=>{running=false;cancelAnimationFrame(raf);i=0;elapsed=0;baseElapsed=0;lastPhase=-1;$("start").disabled=false;$("start").textContent="▶ スタート";render()};
+$("sound").onclick=async()=>{enabled=true;try{const C=window.AudioContext||window.webkitAudioContext;audio=audio||new C();await audio.resume();beep(850);setTimeout(()=>beep(1100),650);$("sound").textContent="♪ 音声テスト再生"}catch(e){$("sound").textContent="音声を開始できません"}};
+$("toggle").onclick=()=>{enabled=!enabled;$("toggle").textContent=enabled?"通知音 ON ♪":"通知音 OFF";if(enabled)beep()};
+drawCalendar();render();
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script></body></html>
